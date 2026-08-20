@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: isolated-deny-all
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      role: isolated-service
+  policyTypes:
+  - Ingress
+  ingress: []
